@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>룬브리즈 플레이 후기</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{max-width:650px;padding-bottom:4rem}main{display:block}h1{font-size:1.7rem;color:#ffda88}label{display:block;font-weight:bold;margin-top:1.4rem}textarea,select,button{display:block;width:100%;border:1px solid #62988d;border-radius:12px;background:#102c34;color:inherit;padding:12px;font:inherit;margin-top:8px}button{cursor:pointer;background:#ffda88;color:#172737;font-weight:bold}button[type=button]{background:transparent;color:#adffe9}#status{color:#ffda88}pre{white-space:pre-wrap;font:inherit}small{display:block;margin:1rem 0}
+</style>
+<main>
+<p><a href="./">룬브리즈</a></p>
+<h1>직접 해 보니 어땠나요?</h1>
+<p>짧은 한마디도 좋아요. 첫 보스를 못 잡았어도 괜찮아요. 결제는 하실 필요 없어요.</p>
+<form id="survey">
+<label for="stage">어디까지 해 보셨나요?</label>
+<select id="stage"><option value="">선택하지 않음</option><option>설치나 실행에서 막혔어요</option><option>첫 사냥을 해 봤어요</option><option>첫 보스에 도전했어요</option><option>첫 보스를 쓰러뜨렸어요</option><option>그 이후까지 진행했어요</option></select>
+<label for="note">가장 기억에 남는 순간이나 불편했던 점은요?</label>
+<textarea id="note" rows="4" maxlength="350" placeholder="스킬을 바꿔 본 느낌이나 길을 헤맨 곳도 좋아요."></textarea>
+<label for="bug">오류가 있었다면 언제였나요? (선택)</label>
+<textarea id="bug" rows="2" maxlength="160" placeholder="휴대폰 모델과 오류가 나기 직전의 행동"></textarea>
+<small>비밀번호나 주문 번호는 적지 마세요. 아래 버튼은 메일 초안만 열어요. 메일 앱에서 직접 보내면 회신 주소와 내용이 개발자에게 전달됩니다. 일반 문의는 처리 후 30일 이내 삭제합니다. <a href="privacy.html">개인정보처리방침</a></small>
+<button>메일 앱에서 확인하기</button>
+<button type="button" id="copy">후기 복사하기</button>
+<p id="status" role="status"></p><pre hidden id="preview"></pre>
+<p>메일 앱이 열리지 않으면 후기를 복사해 sungwookoo.dev@gmail.com 으로 보내 주세요.</p>
+</form></main>
+<script>
+const el=id=>document.getElementById(id);
+function message(){
+ const lines=['stage','note','bug'].map(id=>el(id).value.trim()).filter(Boolean);
+ el('status').textContent=lines.length?'':'한 항목 이상 작성해 주세요.';
+ el('preview').hidden=true;
+ return lines.join('\n\n');
+}
+el('survey').onsubmit=e=>{
+ e.preventDefault();
+ const body=message();
+ if(body)location.href='mailto:sungwookoo.dev@gmail.com?subject='+encodeURIComponent('룬브리즈 비공개 테스트 후기')+'&body='+encodeURIComponent(body);
+};
+el('copy').onclick=async()=>{
+ const body=message();if(!body)return;
+ try{await navigator.clipboard.writeText(body);el('status').textContent='후기를 복사했어요.'}
+ catch{el('preview').textContent=body;el('preview').hidden=false;el('status').textContent='아래 글을 길게 눌러 복사해 주세요.'}
+};
+</script></html>
